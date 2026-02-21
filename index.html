@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Yaya 💖</title>
+    <style>
+        body {
+            background-color: #ffe6e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        h1 { color: #ff4d6d; }
+        
+        .burmese-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-around;
+            position: relative;
+            height: 50px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #888;
+            color: white;
+            position: absolute;
+        }
+
+        .success-msg {
+            display: none;
+            color: #ff4d6d;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainBox">
+        <div id="content">
+            <h1>Yaya စိတ်မဆိုးနဲ့တော့နော်.. 🥺</h1>
+            <div class="burmese-text">
+                "ကိုယ့်ရဲ့ အသည်းယားစရာ Yaya လေးရေ.. <br>
+                ကိုယ့်ကို စိတ်မဆိုးပါနဲ့တော့နော်။ <br>
+                ကိုယ့်မှာ Yaya ပဲ ရှိတာပါ။ <br>
+                နောက်တစ်ခါ မလုပ်တော့ဘူးလို့ (မသေချာပေမယ့်) ကတိပေးပါတယ်။ <br> 
+                အခု ချစ်တယ်ဆိုရင် 'Yes' နှိပ်လိုက်တော့!"
+            </div>
+            
+            <div class="buttons">
+                <button id="yesBtn" onclick="celebrate()">Yes</button>
+                <button id="noBtn" onmouseover="moveButton()">No</button>
+            </div>
+        </div>
+
+        <div id="success" class="success-msg">
+            Yayyy! အာဘွားးး! 😘 <br>
+            ပြန်ချစ်သွားပြီလို့ သတ်မှတ်လိုက်ပြီနော်! ❤️
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            noBtn.style.position = 'fixed';
+        }
+
+        function celebrate() {
+            document.getElementById('content').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            
+            // Create some basic confetti-like effect
+            for(let i=0; i<50; i++) {
+                createHeart();
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animation = `float ${Math.random() * 2 + 3}s linear infinite`;
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        // CSS for floating hearts
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes float {
+                to { transform: translateY(-110vh) rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
